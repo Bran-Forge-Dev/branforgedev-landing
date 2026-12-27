@@ -49,16 +49,3 @@ Opción manual:
 
 Campos opcionales: `highlights`, `features`, `screenshots`, `pricing`,
 `upcoming`, `ctaUrl`. Si una lista queda vacía, la sección no se muestra.
-
-## Despliegue en Vercel
-
-1. Sube este repo a GitHub (`Bran-Forge-Dev/branforgedev-landing`).
-2. En Vercel: **Add New → Project → Import** el repo. Vercel detecta Astro
-   solo (framework preset *Astro*, build `astro build`, output `dist`).
-3. En **Settings → Domains** agrega `branforgedev.com` y `www.branforgedev.com`
-   y apunta el DNS del dominio a Vercel.
-4. Registra el sitio en **Google Search Console** (el sitemap queda en
-   `/sitemap-index.xml`).
-
-Nota: `neoventa.branforgedev.com` (el sistema) es un proyecto aparte y lleva
-`noindex`; este sitio es el que debe aparecer en Google.
