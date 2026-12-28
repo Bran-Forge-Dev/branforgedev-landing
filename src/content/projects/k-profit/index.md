@@ -7,14 +7,14 @@ summary: >-
   margen de cada platillo y reparte lo vendido con la regla 40/10/50. Funciona
   en computadora y celular, incluso sin internet.
 status: disponible
-url: https://k-profit.vercel.app
+url: https://k-profit.branforgedev.com
 accent: '#EA580C'
 accentHover: '#C2410C'
 accentSoft: '#FFEDD5'
 logo: /logos/k-profit.svg
 order: 2
 ctaLabel: Entrar a K-Profit
-ctaUrl: https://k-profit.vercel.app
+ctaUrl: https://k-profit.branforgedev.com
 highlights:
   - title: Sigue vendiendo sin internet
     text: Instalada como PWA, cobra con la cola local y sincroniza sola al reconectar.
