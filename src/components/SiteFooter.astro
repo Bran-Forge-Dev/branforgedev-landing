@@ -1,0 +1,76 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div>
+      <Logo light />
+      <p class="tag">Software a la medida y productos propios para negocios de México.</p>
+    </div>
+    <div class="col">
+      <h4>Contacto</h4>
+      <a href="mailto:soporte@branforgedev.com">soporte@branforgedev.com</a>
+    </div>
+    <div class="col">
+      <h4>Productos</h4>
+      <a href="/neoventa">NeoVenta</a>
+      <a href="https://neoventa.branforgedev.com" rel="noopener">neoventa.branforgedev.com</a>
+    </div>
+  </div>
+  <div class="container legal">
+    <span>© {year} Bran Forge Dev</span>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: #15181d;
+    color: #cbd2da;
+    padding: 56px 0 28px;
+    margin-top: 80px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+  }
+  .tag {
+    margin-top: 14px;
+    font-size: 14.5px;
+    color: #8b94a0;
+    max-width: 320px;
+  }
+  .col h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8b94a0;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .col a {
+    display: block;
+    color: #cbd2da;
+    text-decoration: none;
+    font-size: 14.5px;
+    padding: 3px 0;
+  }
+  .col a:hover {
+    color: #fff;
+  }
+  .legal {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #262b33;
+    font-size: 13.5px;
+    color: #8b94a0;
+  }
+  @media (max-width: 720px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

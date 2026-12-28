@@ -1,0 +1,208 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base
+  title="Bran Forge Dev — Software para negocios de México"
+  description="Bran Forge Dev crea productos de software y sistemas a la medida para negocios: punto de venta, administración y más."
+>
+  <section class="hero">
+    <div class="container">
+      <span class="badge">Estudio de software</span>
+      <h1>Software que trabaja<br />por tu negocio.</h1>
+      <p class="lede">
+        En Bran Forge Dev construimos productos propios y sistemas a la medida:
+        herramientas simples, rápidas y confiables para operar negocios de México.
+      </p>
+      <div class="hero-cta">
+        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+        <a href="mailto:soporte@branforgedev.com" class="btn btn-ghost-light">Hablemos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="proyectos">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Proyectos</span>
+        <h2>Nuestros productos</h2>
+        <p>Sistemas en producción y en desarrollo, hechos por Bran Forge Dev.</p>
+      </div>
+      <div class="grid">
+        {projects.map((p) => <ProjectCard project={p} />)}
+        <a href="mailto:soporte@branforgedev.com?subject=Nuevo%20proyecto" class="cta-card card">
+          <span class="plus">+</span>
+          <h3>¿Tienes un proyecto en mente?</h3>
+          <p>Cuéntanos qué necesita tu negocio y lo construimos a la medida.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="servicios">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Qué hacemos</span>
+        <h2>Del problema al sistema</h2>
+      </div>
+      <div class="services">
+        <div class="card service">
+          <h3>Productos propios</h3>
+          <p>
+            Desarrollamos y mantenemos sistemas listos para usarse, como NeoVenta,
+            nuestro punto de venta en la nube para tiendas.
+          </p>
+        </div>
+        <div class="card service">
+          <h3>Software a la medida</h3>
+          <p>
+            Sistemas diseñados alrededor de tu operación: ventas, inventario,
+            administración, reportes y más.
+          </p>
+        </div>
+        <div class="card service">
+          <h3>Soporte continuo</h3>
+          <p>
+            Acompañamiento, mejoras y soporte directo por correo para que tu
+            sistema siempre responda.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacto">
+    <div class="container contact card">
+      <div>
+        <h2>Hablemos de tu proyecto</h2>
+        <p>
+          Escríbenos y te respondemos con una propuesta clara: alcance, tiempos y
+          costo.
+        </p>
+      </div>
+      <a href="mailto:soporte@branforgedev.com" class="btn btn-primary">soporte@branforgedev.com</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 10%, rgba(215, 90, 10, 0.22), transparent),
+      #15181d;
+    color: #fff;
+    padding: 110px 0 100px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #f0b98a;
+    border: 1px solid rgba(240, 185, 138, 0.35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 26px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .lede {
+    margin-top: 20px;
+    max-width: 560px;
+    font-size: 18px;
+    color: #b8c0cb;
+  }
+  .hero-cta {
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .cta-card {
+    padding: 26px;
+    text-decoration: none;
+    border-style: dashed;
+    border-width: 1.5px;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .cta-card:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .cta-card .plus {
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .cta-card h3 {
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .cta-card p {
+    margin-top: 8px;
+    font-size: 14.5px;
+  }
+  .alt {
+    background: #fff;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .service {
+    padding: 26px;
+  }
+  .service h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+  .service p {
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+  .contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 40px;
+    flex-wrap: wrap;
+  }
+  .contact h2 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+  .contact p {
+    margin-top: 8px;
+    color: var(--muted);
+    max-width: 480px;
+  }
+</style>

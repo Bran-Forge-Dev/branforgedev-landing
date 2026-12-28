@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { name, tagline, summary, status, logo, accent, accentSoft } = project.data;
+
+const statusLabel = {
+  disponible: 'Disponible',
+  beta: 'Beta',
+  proximo: 'Próximamente',
+}[status];
+---
+
+<a href={`/${project.id}`} class="project-card card" style={`--card-accent: ${accent}; --card-accent-soft: ${accentSoft};`}>
+  <div class="top">
+    {logo ? (
+      <img src={logo} alt={`Logotipo de ${name}`} width="44" height="44" class="logo-img" />
+    ) : (
+      <span class="logo-fallback">{name.charAt(0)}</span>
+    )}
+    <span class="status">{statusLabel}</span>
+  </div>
+  <h3>{name}</h3>
+  <p class="tagline">{tagline}</p>
+  <p class="summary">{summary}</p>
+  <span class="more">Ver proyecto →</span>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .project-card:hover {
+    border-color: var(--card-accent);
+    box-shadow: 0 8px 24px rgba(21, 24, 29, 0.07);
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .logo-img {
+    border-radius: 10px;
+  }
+  .logo-fallback {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--card-accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .status {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--card-accent);
+    background: var(--card-accent-soft);
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .tagline {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--card-accent);
+    margin-top: 2px;
+  }
+  .summary {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .more {
+    margin-top: 18px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--card-accent);
+  }
+</style>

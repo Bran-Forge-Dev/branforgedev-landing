@@ -1,0 +1,437 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { slug: project.id.replace(/\/index$/, '') },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+
+const desktop = d.screenshots.filter((s) => s.device === 'desktop');
+const mobile = d.screenshots.filter((s) => s.device === 'mobile');
+const hasBody = Boolean(project.body?.trim());
+---
+
+<Base
+  title={d.seo.title ?? `${d.name} — Bran Forge Dev`}
+  description={d.seo.description ?? d.summary}
+  accent={d.accent}
+  accentHover={d.accentHover ?? d.accent}
+  accentSoft={d.accentSoft}
+>
+  <section class="phero">
+    <div class="container phero-grid">
+      <div>
+        <div class="brand-row">
+          {d.logo ? (
+            <img src={d.logo} alt={`Logotipo de ${d.name}`} width="52" height="52" class="plogo" />
+          ) : (
+            <span class="plogo-fallback">{d.name.charAt(0)}</span>
+          )}
+          <h1>{d.name}</h1>
+        </div>
+        <p class="ptagline">{d.tagline}</p>
+        <p class="psummary">{d.summary}</p>
+        <div class="pcta">
+          {d.ctaUrl && (
+            <a href={d.ctaUrl} class="btn btn-primary" rel="noopener">{d.ctaLabel}</a>
+          )}
+          {d.features.length > 0 && (
+            <a href="#funciones" class="btn btn-ghost">Ver funciones</a>
+          )}
+        </div>
+        {d.url && (
+          <p class="purl">
+            <a href={d.url} rel="noopener">{d.url.replace(/^https?:\/\//, '')} ↗</a>
+          </p>
+        )}
+      </div>
+      {desktop[0] && (
+        <div class="hero-shot card">
+          <Image src={desktop[0].src} alt={desktop[0].alt} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 560px" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  {d.highlights.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Por qué {d.name}</span>
+          <h2>Hecho para el día a día</h2>
+        </div>
+        <div class="highlights">
+          {d.highlights.map((h, i) => (
+            <div class="card hl">
+              <span class="hl-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {desktop.length > 0 && (
+    <section class="section shots">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Capturas</span>
+          <h2>Así se ve {d.name}</h2>
+        </div>
+        <div class="shots-grid">
+          {desktop.map((s) => (
+            <figure class="card shot">
+              <Image src={s.src} alt={s.alt} widths={[480, 720, 1080]} sizes="(max-width: 900px) 100vw, 530px" />
+              {s.caption && <figcaption>{s.caption}</figcaption>}
+            </figure>
+          ))}
+        </div>
+        {mobile.length > 0 && (
+          <>
+            <h3 class="mobile-title">También en tu celular</h3>
+            <div class="mobile-row">
+              {mobile.map((s) => (
+                <figure class="card shot mobile">
+                  <Image src={s.src} alt={s.alt} widths={[300, 480]} sizes="(max-width: 720px) 45vw, 240px" />
+                  {s.caption && <figcaption>{s.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  )}
+
+  {d.features.length > 0 && (
+    <section class="section alt" id="funciones">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Funciones</span>
+          <h2>Todo lo que incluye</h2>
+        </div>
+        <div class="features">
+          {d.features.map((f) => (
+            <div class="card feat">
+              <h3>{f.group}</h3>
+              <ul>
+                {f.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {hasBody && (
+    <section class="section">
+      <div class="container prose">
+        <Content />
+      </div>
+    </section>
+  )}
+
+  {d.pricing.length > 0 && (
+    <section class="section" id="precios">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Precios</span>
+          <h2>Un precio claro</h2>
+          {d.pricingNote && <p>{d.pricingNote}</p>}
+        </div>
+        <div class="pricing">
+          {d.pricing.map((p) => (
+            <div class:list={['card plan', { featured: p.featured }]}>
+              <h3>{p.name}</h3>
+              <p class="price">{p.price}</p>
+              {p.note && <p class="pnote">{p.note}</p>}
+              {d.ctaUrl && (
+                <a href={d.ctaUrl} class="btn btn-primary plan-btn" rel="noopener">{d.ctaLabel}</a>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {d.upcoming.length > 0 && (
+    <section class="section upcoming">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Próximamente</span>
+          <h2>En el camino</h2>
+        </div>
+        <div class="chips">
+          {d.upcoming.map((u) => <span class="chip">{u}</span>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container final-cta">
+      <h2>¿Quieres {d.name} en tu negocio?</h2>
+      <p>Escríbenos a <a href="mailto:soporte@branforgedev.com">soporte@branforgedev.com</a> y te ayudamos a empezar.</p>
+      {d.ctaUrl && <a href={d.ctaUrl} class="btn btn-primary" rel="noopener">{d.ctaLabel}</a>}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .phero {
+    padding: 72px 0 64px;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+  .phero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .plogo {
+    border-radius: 12px;
+  }
+  .plogo-fallback {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 24px;
+  }
+  .phero h1 {
+    font-size: clamp(30px, 4vw, 42px);
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  .ptagline {
+    margin-top: 18px;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .psummary {
+    margin-top: 12px;
+    font-size: 16.5px;
+    color: var(--muted);
+    max-width: 520px;
+  }
+  .pcta {
+    margin-top: 26px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .purl {
+    margin-top: 16px;
+    font-size: 14.5px;
+  }
+  .purl a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .hero-shot {
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 16px 40px rgba(21, 24, 29, 0.1);
+  }
+  .hero-shot img {
+    width: 100%;
+    height: auto;
+  }
+  .alt {
+    background: #fff;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+  }
+  .hl {
+    padding: 22px;
+  }
+  .hl-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .hl h3 {
+    font-size: 16px;
+    margin: 8px 0 6px;
+  }
+  .hl p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .shots {
+    background: #fff;
+  }
+  .shots-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .shot {
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .shot img {
+    width: 100%;
+    height: auto;
+  }
+  .shot figcaption {
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+  .mobile-title {
+    margin: 44px 0 18px;
+    font-size: 20px;
+    letter-spacing: -0.01em;
+  }
+  .mobile-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .shot.mobile {
+    width: 220px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .feat {
+    padding: 24px;
+  }
+  .feat h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--accent-hover);
+  }
+  .feat ul {
+    list-style: none;
+    padding: 0;
+  }
+  .feat li {
+    font-size: 14.5px;
+    color: #374151;
+    padding: 5px 0 5px 24px;
+    position: relative;
+    border-bottom: 1px dashed var(--line);
+  }
+  .feat li:last-child {
+    border-bottom: none;
+  }
+  .feat li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+  }
+  .plan {
+    padding: 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .plan.featured {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(21, 24, 29, 0.08);
+  }
+  .plan h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .price {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 10px;
+  }
+  .pnote {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    flex: 1;
+  }
+  .plan-btn {
+    margin-top: 20px;
+  }
+  .chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .final-cta {
+    text-align: center;
+  }
+  .final-cta h2 {
+    font-size: clamp(26px, 4vw, 34px);
+    letter-spacing: -0.02em;
+  }
+  .final-cta p {
+    margin: 12px auto 24px;
+    color: var(--muted);
+  }
+  .final-cta p a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  @media (max-width: 900px) {
+    .phero-grid,
+    .features,
+    .shots-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-shot {
+      order: -1;
+    }
+  }
+  @media (max-width: 720px) {
+    .shot.mobile {
+      width: calc(50% - 9px);
+    }
+  }
+</style>
