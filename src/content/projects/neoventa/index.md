@@ -13,7 +13,7 @@ accentHover: '#7F5810'
 accentSoft: '#FBF3E2'
 logo: /logos/neoventa.svg
 order: 1
-ctaLabel: Probar 15 días gratis
+ctaLabel: Probar 30 días gratis
 ctaUrl: https://neoventa.branforgedev.com
 highlights:
   - title: Sin instalación
@@ -25,7 +25,7 @@ highlights:
   - title: Inventario con historial
     text: Sabes quién movió cada producto, cuándo y por qué.
   - title: Precio claro
-    text: $199 al mes por tienda, 15 días gratis y sin plazos forzosos.
+    text: $149 al mes por tienda, 30 días gratis y sin plazos forzosos.
 screenshots:
   - src: ./03-punto-de-venta.png
     alt: Punto de venta de NeoVenta con cobro en efectivo
@@ -115,14 +115,14 @@ features:
       - En celular, las tablas se ven como tarjetas
 pricing:
   - name: Prueba
-    price: 15 días gratis
+    price: 30 días gratis
     note: Para conocer el sistema con tu tienda.
   - name: Mensual
-    price: $199 MXN / mes
+    price: $149 MXN / mes
     note: Por tienda. IVA incluido, 1 caja, sin plazos forzosos.
     featured: true
   - name: Anual
-    price: $1,990 MXN / año
+    price: $1,490 MXN / año
     note: Por tienda. Equivale a 2 meses gratis.
 pricingNote: 'IVA incluido · 1 caja por tienda · sin plazos forzosos'
 upcoming:
@@ -134,5 +134,5 @@ seo:
   title: NeoVenta — Punto de venta en la nube | Bran Forge Dev
   description: >-
     NeoVenta es un punto de venta en la nube para tiendas de abarrotes,
-    misceláneas y negocios pequeños de México. 15 días gratis, $199 al mes.
+    misceláneas y negocios pequeños de México. 30 días gratis, $149 al mes.
 ---
